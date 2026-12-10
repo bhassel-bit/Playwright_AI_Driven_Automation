@@ -1,0 +1,14 @@
+{
+  "name": "cloudberry-playwright-ai-automation",
+  "version": "1.0.0",
+  "author": "Brook Hassel",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report",
+    "agents": "playwright init-agents --loop=vscode"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}

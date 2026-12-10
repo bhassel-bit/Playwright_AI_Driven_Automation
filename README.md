@@ -1,0 +1,3 @@
+# CloudBerry Playwright AI-Driven Automation
+Brook Hassel — Day 34. ChatGPT-assisted adaptation of the instructor's test plan and page objects. Includes Playwright planner, generator and healer setup, seed and executable guest checkout/negative login tests.
+Run npm ci; npm run agents; npm test; npm run report. Use VS Code Copilot with your own authorized account to select planner, generator and healer; review changes and rerun. A Copilot agent session has not been verified. Synthetic guest data only; no orders are confirmed. Validation: all 15 tests passed across Chromium, Firefox and WebKit in 12.0 seconds.

@@ -1,0 +1,1 @@
+import {test,expect} from '@playwright/test';test('seed: CloudBerry store home page',async({page})=>{await page.goto('https://www.cloudberrystore.services/');await expect(page).toHaveTitle('Your store of fun');});

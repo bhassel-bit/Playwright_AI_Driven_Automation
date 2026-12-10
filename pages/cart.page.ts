@@ -1,0 +1,2 @@
+import {expect,type Page} from '@playwright/test';
+export class CartPage{constructor(readonly page:Page){} async open(){await this.page.goto('https://www.cloudberrystore.services/index.php?route=checkout/cart&language=en-gb');await expect(this.page.getByRole('heading',{name:'Shopping Cart'})).toBeVisible();}async proceedToCheckout(){await this.page.getByRole('link',{name:'Checkout',exact:true}).click();}}

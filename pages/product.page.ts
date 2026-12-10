@@ -1,0 +1,2 @@
+import {expect,type Page} from '@playwright/test';
+export class ProductPage{constructor(readonly page:Page){} async openMacBook(){await this.page.goto('https://www.cloudberrystore.services/index.php?route=product/product&language=en-gb&product_id=43');} async addToCart(){await this.page.getByRole('button',{name:'Add to Cart'}).click();await expect(this.page.getByText(/Success: You have added MacBook/i)).toBeVisible();}}

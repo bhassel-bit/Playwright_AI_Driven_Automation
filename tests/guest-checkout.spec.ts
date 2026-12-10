@@ -1,0 +1,9 @@
+// spec: spec/cloudberry-store-test.plan.md
+// seed: tests/seed.spec.ts
+import {test,expect} from '@playwright/test';import {ProductPage} from '../pages/product.page';import {CartPage} from '../pages/cart.page';import {CheckoutPage} from '../pages/checkout.page';import {guest} from '../utils/guest';
+test.describe('Cart and Checkout',()=>{
+ test.beforeEach(async({page})=>{const product=new ProductPage(page);await product.openMacBook();await product.addToCart();const cart=new CartPage(page);await cart.open();await cart.proceedToCheckout();await new CheckoutPage(page).selectGuestCheckout();});
+ test('guest-checkout-happy-path',async({page})=>{const checkout=new CheckoutPage(page);await checkout.submitGuestDetails(guest);await checkout.continue();await checkout.expectGuestDetailsSaved();await expect(page.getByText('1x MacBook')).toBeVisible();await expect(page.getByText('$602.00').last()).toBeVisible();await checkout.openPaymentOptions();await checkout.expectNoPaymentOptions();await checkout.expectConfirmDisabled();});
+ test('checkout-validation-and-back-navigation',async({page})=>{const checkout=new CheckoutPage(page);await checkout.continue();await checkout.expectRequiredFieldErrors();await checkout.expectConfirmDisabled();await checkout.submitGuestDetails(guest);await checkout.continue();await checkout.expectGuestDetailsSaved();await expect(page.getByText('$602.00').last()).toBeVisible();});
+ test('checkout-rejects-malformed-guest-data',async({page})=>{const checkout=new CheckoutPage(page);await checkout.submitGuestDetails({...guest,email:'invalid-email',postcode:'!'});await checkout.continue();await checkout.expectInvalidEmailError();await checkout.expectConfirmDisabled();});
+});

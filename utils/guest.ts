@@ -1,0 +1,1 @@
+export const guest={firstName:'Test',lastName:'Buyer',email:'test-buyer@example.com',address:'10 Test Street',city:'London',postcode:'SW1A 1AA',country:'United Kingdom',region:'Greater London'};
